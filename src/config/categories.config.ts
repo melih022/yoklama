@@ -1,0 +1,1 @@
+export const DEFAULT_CATEGORIES = [{ name: 'Personel', color: '#5B6C9B' }, { name: 'Yönetici', color: '#8D80C8' }, { name: 'Amir', color: '#598EBB' }, { name: 'Misafir', color: '#D7A349' }, { name: 'Denetçi', color: '#2D9978' }];

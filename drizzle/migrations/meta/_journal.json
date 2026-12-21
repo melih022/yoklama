@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797879566884,
+      "tag": "0000_yoklama_foundation",
+      "breakpoints": true
+    }
+  ]
+}

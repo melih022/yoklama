@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## YOKLAMA architecture
+- Keep TanStack file routes and shared layout in `src/routes/__root.tsx`; the platform requires this routing stack.
+- Keep product defaults and translations in `src/config` and tenant data in Lovable Cloud; defaults only initialize newly created organizations.
+- Enforce tenant isolation and capabilities in PostgreSQL RLS with roles separate from profiles; never trust client-side permissions for access.
+- Demo records are in-memory and isolated from live Cloud data; never seed demonstration people into production.
+- Use `src/modules` for data and attendance rules, and `src/components/yoklama` for the feature UI; this keeps the initial foundation modular.

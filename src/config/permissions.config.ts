@@ -1,0 +1,1 @@
+export const PERMISSIONS = ['attendance.view', 'attendance.create', 'attendance.edit', 'attendance.delete', 'users.create', 'users.delete', 'categories.manage', 'reports.view', 'reports.download', 'system.manage'] as const;
