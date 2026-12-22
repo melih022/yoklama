@@ -24,6 +24,15 @@ bun run build
 
 GitHub Actions üzerinde `oven-sh/setup-bun@v2` ile Bun kurulduktan sonra aynı komutlar kullanılabilir. Üretim çıktıları `dist/` içindedir. TanStack Start sunucu çıktısı Cloudflare Workers uyumludur; bu çıktı doğrudan GitHub Pages statik sitesi değildir. GitHub'da derleme ile internete yayınlama ayrı adımlardır.
 
+## Android APK (GitHub Actions)
+
+Android uygulaması `expo/` klasöründedir. Ekranlar ve yoklama kuralları APK'nın içine paketlenir; uygulama ilk açılıştan itibaren internetsiz çalışır ve kayıtları yalnızca telefonda tutar. Web sürümüyle kayıt paylaşmaz.
+
+1. GitHub'da **Actions → Android APK → Run workflow** ile derlemeyi başlatın (`expo/` değiştiğinde kendiliğinden de çalışır).
+2. Derleme bitince işlemin **Artifacts** bölümünden `yoklama-apk` dosyasını indirin, içindeki `.apk` dosyasını telefona kurun.
+
+APK, Expo'nun genel hata ayıklama anahtarıyla imzalanır: telefona doğrudan kurulur, ancak Google Play'e yüklenemez. Uygulamayı kaldırmak telefondaki kayıtları da siler.
+
 ## Geliştirme
 
 ```sh

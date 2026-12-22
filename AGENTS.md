@@ -33,3 +33,5 @@ use the editor.
 - Keep this app frontend-only and account-free; attendance data is owned by the device.
 - Route all browser persistence through src/lib/attendance.ts so storage remains replaceable and validated.
 - Register generated offline support only through src/lib/offline.ts; previews and development must never register an app-shell worker.
+- The Android app lives in expo/ and shares no storage with the web app; all phone persistence goes through expo/lib/attendance-store.ts, with pure rules in expo/lib/attendance.ts, so it works offline from first launch.
+- The APK is built only by .github/workflows/android-apk.yml (expo prebuild + Gradle); never commit expo/android.
