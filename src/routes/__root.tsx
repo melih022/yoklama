@@ -6,15 +6,12 @@ import {
   useRouter,
   HeadContent,
   Scripts,
-  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { WorkspaceProvider } from "@/components/yoklama/workspace";
-import { Shell } from "@/components/yoklama/shell";
-import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
+import { AppShell } from "@/components/app-shell";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -85,14 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "YOKLAMA" },
-      { name: "description", content: "Mobil öncelikli, güvenli yoklama ve ekip yönetimi." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "YOKLAMA" },
-      { property: "og:description", content: "Mobil öncelikli, güvenli yoklama ve ekip yönetimi." },
+      { title: "Yoklama" },
+      { name: "description", content: "Hesapsız, cihazda saklanan ve internetsiz kullanılabilen yoklama uygulaması." },
+      { name: "theme-color", content: "#188a72" },
+      { property: "og:title", content: "Yoklama" },
+      { property: "og:description", content: "Hesapsız, cihazda saklanan ve internetsiz kullanılabilen yoklama uygulaması." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+
     ],
     links: [
       {
@@ -101,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&display=swap" },
+      { rel: "apple-touch-icon", href: "/icon-192.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -126,14 +123,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const path = useRouterState({select:s=>s.location.pathname});
-  const publicAuth = path === "/login" || path === "/reset-password";
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      {publicAuth ? <Outlet /> : <WorkspaceProvider><Shell><Outlet /></Shell></WorkspaceProvider>}
-      <Toaster richColors position="top-right" />
+      <AppShell><Outlet /></AppShell>
     </QueryClientProvider>
   );
 }

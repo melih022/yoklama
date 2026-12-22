@@ -10,179 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AttendanceRouteImport } from './routes/attendance'
-import { Route as CalendarRouteImport } from './routes/calendar'
-import { Route as CategoriesRouteImport } from './routes/categories'
-import { Route as GroupsRouteImport } from './routes/groups'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as NotificationsRouteImport } from './routes/notifications'
-import { Route as ReportsRouteImport } from './routes/reports'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as UsersRouteImport } from './routes/users'
-import { Route as AttendanceIdRouteImport } from './routes/attendance.$id'
+import { Route as ClassesRouteImport } from './routes/classes'
+import { Route as HistoryRouteImport } from './routes/history'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AttendanceRoute = AttendanceRouteImport.update({
-  id: '/attendance',
-  path: '/attendance',
+const ClassesRoute = ClassesRouteImport.update({
+  id: '/classes',
+  path: '/classes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CalendarRoute = CalendarRouteImport.update({
-  id: '/calendar',
-  path: '/calendar',
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
   getParentRoute: () => rootRouteImport,
-} as any)
-const CategoriesRoute = CategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GroupsRoute = GroupsRouteImport.update({
-  id: '/groups',
-  path: '/groups',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NotificationsRoute = NotificationsRouteImport.update({
-  id: '/notifications',
-  path: '/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReportsRoute = ReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UsersRoute = UsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AttendanceIdRoute = AttendanceIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AttendanceRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/attendance': typeof AttendanceRouteWithChildren
-  '/calendar': typeof CalendarRoute
-  '/categories': typeof CategoriesRoute
-  '/groups': typeof GroupsRoute
-  '/login': typeof LoginRoute
-  '/notifications': typeof NotificationsRoute
-  '/reports': typeof ReportsRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/settings': typeof SettingsRoute
-  '/users': typeof UsersRoute
-  '/attendance/$id': typeof AttendanceIdRoute
+  '/classes': typeof ClassesRoute
+  '/history': typeof HistoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/attendance': typeof AttendanceRouteWithChildren
-  '/calendar': typeof CalendarRoute
-  '/categories': typeof CategoriesRoute
-  '/groups': typeof GroupsRoute
-  '/login': typeof LoginRoute
-  '/notifications': typeof NotificationsRoute
-  '/reports': typeof ReportsRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/settings': typeof SettingsRoute
-  '/users': typeof UsersRoute
-  '/attendance/$id': typeof AttendanceIdRoute
+  '/classes': typeof ClassesRoute
+  '/history': typeof HistoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/attendance': typeof AttendanceRouteWithChildren
-  '/calendar': typeof CalendarRoute
-  '/categories': typeof CategoriesRoute
-  '/groups': typeof GroupsRoute
-  '/login': typeof LoginRoute
-  '/notifications': typeof NotificationsRoute
-  '/reports': typeof ReportsRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/settings': typeof SettingsRoute
-  '/users': typeof UsersRoute
-  '/attendance/$id': typeof AttendanceIdRoute
+  '/classes': typeof ClassesRoute
+  '/history': typeof HistoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/attendance'
-    | '/calendar'
-    | '/categories'
-    | '/groups'
-    | '/login'
-    | '/notifications'
-    | '/reports'
-    | '/reset-password'
-    | '/settings'
-    | '/users'
-    | '/attendance/$id'
+  fullPaths: '/' | '/classes' | '/history'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/attendance'
-    | '/calendar'
-    | '/categories'
-    | '/groups'
-    | '/login'
-    | '/notifications'
-    | '/reports'
-    | '/reset-password'
-    | '/settings'
-    | '/users'
-    | '/attendance/$id'
-  id:
-    | '__root__'
-    | '/'
-    | '/attendance'
-    | '/calendar'
-    | '/categories'
-    | '/groups'
-    | '/login'
-    | '/notifications'
-    | '/reports'
-    | '/reset-password'
-    | '/settings'
-    | '/users'
-    | '/attendance/$id'
+  to: '/' | '/classes' | '/history'
+  id: '__root__' | '/' | '/classes' | '/history'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AttendanceRoute: typeof AttendanceRouteWithChildren
-  CalendarRoute: typeof CalendarRoute
-  CategoriesRoute: typeof CategoriesRoute
-  GroupsRoute: typeof GroupsRoute
-  LoginRoute: typeof LoginRoute
-  NotificationsRoute: typeof NotificationsRoute
-  ReportsRoute: typeof ReportsRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
-  SettingsRoute: typeof SettingsRoute
-  UsersRoute: typeof UsersRoute
+  ClassesRoute: typeof ClassesRoute
+  HistoryRoute: typeof HistoryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -194,110 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/attendance': {
-      id: '/attendance'
-      path: '/attendance'
-      fullPath: '/attendance'
-      preLoaderRoute: typeof AttendanceRouteImport
+    '/classes': {
+      id: '/classes'
+      path: '/classes'
+      fullPath: '/classes'
+      preLoaderRoute: typeof ClassesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/calendar': {
-      id: '/calendar'
-      path: '/calendar'
-      fullPath: '/calendar'
-      preLoaderRoute: typeof CalendarRouteImport
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/categories': {
-      id: '/categories'
-      path: '/categories'
-      fullPath: '/categories'
-      preLoaderRoute: typeof CategoriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/groups': {
-      id: '/groups'
-      path: '/groups'
-      fullPath: '/groups'
-      preLoaderRoute: typeof GroupsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/notifications': {
-      id: '/notifications'
-      path: '/notifications'
-      fullPath: '/notifications'
-      preLoaderRoute: typeof NotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reports': {
-      id: '/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/users': {
-      id: '/users'
-      path: '/users'
-      fullPath: '/users'
-      preLoaderRoute: typeof UsersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/attendance/$id': {
-      id: '/attendance/$id'
-      path: '/$id'
-      fullPath: '/attendance/$id'
-      preLoaderRoute: typeof AttendanceIdRouteImport
-      parentRoute: typeof AttendanceRoute
     }
   }
 }
 
-interface AttendanceRouteChildren {
-  AttendanceIdRoute: typeof AttendanceIdRoute
-}
-
-const AttendanceRouteChildren: AttendanceRouteChildren = {
-  AttendanceIdRoute: AttendanceIdRoute,
-}
-
-const AttendanceRouteWithChildren = AttendanceRoute._addFileChildren(
-  AttendanceRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AttendanceRoute: AttendanceRouteWithChildren,
-  CalendarRoute: CalendarRoute,
-  CategoriesRoute: CategoriesRoute,
-  GroupsRoute: GroupsRoute,
-  LoginRoute: LoginRoute,
-  NotificationsRoute: NotificationsRoute,
-  ReportsRoute: ReportsRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
-  SettingsRoute: SettingsRoute,
-  UsersRoute: UsersRoute,
+  ClassesRoute: ClassesRoute,
+  HistoryRoute: HistoryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

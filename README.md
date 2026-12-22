@@ -1,33 +1,42 @@
-# YOKLAMA
+# Yoklama
 
-Mobil öncelikli yoklama platformunun ilk aşaması. React + TypeScript, TanStack Start, Tailwind CSS ve Lovable Cloud.
+Hesap girişi gerektirmeyen, cihazda veri saklayan yoklama web uygulaması.
 
-## Kurulum ve çalıştırma
-`bun install` ve `bun run dev`. Test: `bun run test -- --maxWorkers=2`. Yayın çıktısı: `bun run build`.
+## Özellikler
+- Sınıf ve öğrenci ekleme / silme.
+- Tarihe göre Var, Yok, Geç ve İzinli durumları.
+- Tüm öğrencileri tek dokunuşla Var işaretleme.
+- Yoklama kaydetme, aynı sınıf ve günde güncelleme, geçmiş kayıtları inceleme.
+- Yerel tarayıcı depolaması; ağ isteği veya sunucu hesabı gerekmez.
+- Yayınlanan sürümde ilk bağlantılı açılış sonrası internetsiz kullanım.
 
-## Bağlantı ve ortam değişkenleri
-Lovable Cloud bağlantısı hazırdır. `.env.example` yalnızca açık bağlantı değişkenlerini listeler. Gerçek özel anahtarlar ve şifreler kodda tutulmaz. Şema `drizzle/migrations` altında platform tarafından yönetilir; şema değişiklikleri Lovable üzerinden uygulanır.
+Başlangıçtaki 9-A sınıfı ve isimler örnektir. Tarayıcı verilerini silmek kayıtları da siler. Kayıtlar farklı cihazlar arasında eşitlenmez.
 
-## İlk yönetici hesabı
-`/login` sayfasında hesap oluşturun. E-postanızı doğruladıktan sonra giriş yapın ve kuruluşunuzu oluşturun. Yeni kuruluşun kurucusuna ilk yapılandırılmış rol ve tüm izinler atanır. Bu sadece kendi yeni kuruluşunuza erişim sağlar. Kişi listesine eklenen kişiler otomatik giriş hesabı değildir; üyelik daveti ve yetki yönetimi sonraki aşamadadır.
+## GitHub üzerinde derleme
 
-## Demo ve canlı kullanım
-Giriş yapılmadığında açıkça etiketlenmiş, bellekte tutulan demo açılır. Sayfa yenilenince demo değişiklikleri sıfırlanır. Giriş yapan kullanıcı yalnızca kendi kuruluşunun Cloud kayıtlarını görür. Üretime örnek kişi/yoklama yüklenmez.
+Proje TanStack Start, React, TypeScript ve Tailwind CSS kullanır. Bun kurulu bir ortamda:
 
-## Merkezi yapılandırma
-`src/config/`: uygulama, roller, izinler, kategoriler, durumlar, menüler ve gösterge kartları. `translations/tr.json` ve `en.json` temel metinleri yönetir. İlk kuruluş oluşturulurken varsayılan rol/kategori/durumlar bu dosyalardan alınır. Mevcut kuruluş verilerini değiştirmek için ayarlar ekranını kullanın. Uygulama adı, dil, tarih formatı ve durum adları/renkleri Cloud'da saklanır. Tüm menü/metinlerin dinamik düzenlenmesi sonraki aşamadadır.
+```sh
+bun install --frozen-lockfile
+bun run test --maxWorkers=2
+bun run build
+```
 
-## GitHub
-Proje sahibi Project settings → Git üzerinden GitHub hesabını bağlamalı, yeni özel `yoklama` deposunu oluşturmalı ve geliştirme için feature dalını seçmelidir. Ajan Git bağlantısı veya dal seçimi yapamaz; `melih022/yoklama` bağlantısı yapılmış değildir. Mevcut platform çalışma dalında yapılan kayıtlar yayın anlamına gelmez.
+GitHub Actions üzerinde `oven-sh/setup-bun@v2` ile Bun kurulduktan sonra aynı komutlar kullanılabilir. Üretim çıktıları `dist/` içindedir. TanStack Start sunucu çıktısı Cloudflare Workers uyumludur; bu çıktı doğrudan GitHub Pages statik sitesi değildir. GitHub'da derleme ile internete yayınlama ayrı adımlardır.
 
-## Yayına alma ve PWA
-Lovable Publish ile yayınlayın. Manifest ana ekran ekleme bilgisini içerir. Henüz offline önbellek veya güvenli çevrimdışı senkronizasyon yoktur; internet olmadan kayıt gönderilemez. iOS/Android ana ekrana ekleme ve PWA yükleme cihaz üzerinde henüz doğrulanmamıştır.
+## Geliştirme
 
-## APK / iOS hazırlama
-Bu teslim native uygulama veya APK değildir. İleride Capacitor entegrasyonu, yayın adresinin yönlendirme ve OAuth testleri, Android Studio/Xcode projeleri ve mağaza hesapları gereklidir. TanStack sunucu işlevleri APK içinde çalışmaz; yayınlanmış Cloud hizmeti kullanılmalıdır.
+```sh
+bun install
+bun run dev
+```
 
-## Yedekler
-Lovable Cloud günlük veritabanı yedekleri sağlar. More → Database → Manage → Backups üzerinden mevcut yedekleri inceleyin. Geri yükleme sonraki verileri kaybettirir ve şemayı da geri alır. Storage dosyaları yedeklere dahil değildir. Tam dışa aktarma More → Database → Manage → Settings → Export data üzerinden yapılır; bu teslimde uygulama içi geri yükleme yoktur.
+## İnternetsiz kullanım
 
-## Açık kapsam
-QR/kamera, offline güvenli kuyruk ve çatışma çözümü, PDF/Excel, grup bazlı özel yetkiler, üyelik davetleri, dinamik rol düzenleme, zamanlanmış bildirimler, logo yükleme, tüm arayüz metinlerini yönetme, geri dönüşlü silme ve native paketleme henüz tamamlanmadı. Ayrıntılar `roadmap.md` içinde. Üretim kullanımı öncesi giriş, kuruluş izolasyonu ve yetki kontrolleri gerçek hesaplarla doğrulanmalıdır.
+Çevrimdışı destek `vite-plugin-pwa` tarafından oluşturulan `/sw.js` ile sağlanır. HTTPS üzerinden yayınlanan uygulamayı önce internet bağlantısıyla açın; sınıf, yoklama ve geçmiş sayfalarını bağlantı varken bir kez ziyaret edin. Ardından bu sayfalar ve cihazdaki kayıtlar internet olmadan kullanılabilir. Ana ekrana ekleme tarayıcının paylaş / yükle menüsünden yapılır.
+
+Lovable önizlemesinde, geliştirme ortamında ve iframe içinde uygulama önbelleği özellikle etkin değildir. `?sw=off` uygulama çalışanını devre dışı bırakır. Harici font, görsel veya hizmete çalışma zamanı bağımlılığı yoktur.
+
+## GitHub deposu
+
+Bu hesapsız sürüm `github.com/melih022/yoklama` deposundaki önceki uygulamanın yerine kullanılmak üzere hazırlanmıştır. Önceki sürüm GitHub kayıt geçmişinden erişilebilir. Önceki sürümün hesapları ve buluttaki kayıtları bu uygulamaya otomatik aktarılmaz; yeni kayıtlar yalnızca kullanılan cihazda tutulur.
